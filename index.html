@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 6.3: AI in Criminal Justice - Teacher's Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        .lesson-info {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.4rem;
+            margin-top: 1rem;
+        }
+        .nav-buttons a {
+            display: block;
+            padding: 0.4rem 0.6rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+        }
+        .nav-buttons a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .content {
+            padding: 2rem;
+        }
+        .section {
+            margin-bottom: 3rem;
+        }
+        .section h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .section h4 {
+            color: #555;
+            font-size: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .highlight-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .highlight-box h4 {
+            color: #1976d2;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .warning-box h4 {
+            color: #e65100;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .tip-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .tip-box h4 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+        }
+        .script-box {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+        .script-label {
+            font-size: 0.8rem;
+            color: #666;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-style: normal;
+            text-transform: uppercase;
+        }
+        .timeline {
+            margin: 1rem 0;
+        }
+        .timeline-item {
+            display: flex;
+            margin-bottom: 1rem;
+            border-left: 3px solid #667eea;
+            padding-left: 1rem;
+        }
+        .timeline-time {
+            min-width: 100px;
+            font-weight: bold;
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+        .timeline-content {
+            flex: 1;
+        }
+        .timeline-content ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .timeline-content li {
+            margin-bottom: 0.3rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        th {
+            background: #f5f5f5;
+            font-weight: bold;
+        }
+        .rubric-table td:first-child {
+            width: 80px;
+            text-align: center;
+            font-weight: bold;
+        }
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        li {
+            margin-bottom: 0.4rem;
+        }
+        .perspective-card {
+            background: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+        }
+        .perspective-card strong {
+            color: #667eea;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background: #45a049;
+        }
+        @media print {
+            .print-button {
+                display: none;
+            }
+            .header {
+                position: relative;
+            }
+            .nav-buttons {
+                display: none;
+            }
+            body {
+                background: white;
+            }
+            .container {
+                height: auto;
+                overflow: visible;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lesson 6.3: AI in Criminal Justice</h1>
+            <div class="subtitle">Teacher's Guide | Discussion Day</div>
+            <div class="lesson-info">Chapter 6: AI and High-Stakes Decisions</div>
+            <div class="nav-buttons">
+                <a href="#overview">Overview</a>
+                <a href="#objectives">Objectives</a>
+                <a href="#materials">Materials</a>
+                <a href="#preparation">Preparation</a>
+                <a href="#lesson-flow">Lesson Flow</a>
+                <a href="#facilitation">Facilitation</a>
+                <a href="#discussion1">Activity 1</a>
+                <a href="#discussion2">Activity 2</a>
+                <a href="#assessment">Assessment</a>
+                <a href="#challenges">Challenges</a>
+            </div>
+        </div>
+
+        <button class="print-button" onclick="window.print()">Print Guide</button>
+
+        <div class="content">
+            <!-- OVERVIEW SECTION -->
+            <section id="overview" class="section">
+                <h2>Lesson Overview</h2>
+                <div class="highlight-box">
+                    <h4>The Big Idea</h4>
+                    <p>Some courts use algorithmic tools to inform pretrial decisions. These tools learn patterns from historical data—exhibiting the same behavior students studied in Chapter 4. Today's discussion examines how these tools work, what questions they raise about fairness, and why the same tool can be viewed differently depending on where you sit in the system.</p>
+                </div>
+
+                <h3>Connection to Prior Learning</h3>
+                <p>This lesson explicitly builds on Chapter 4's core concepts:</p>
+                <ul>
+                    <li><strong>Defaults:</strong> AI systems treat common patterns in training data as what to expect. Risk assessments do the same with historical court records.</li>
+                    <li><strong>Training data shapes outcomes:</strong> Criminal justice records reflect policing practices, access to resources, and historical patterns. The tool inherits these structures.</li>
+                    <li><strong>Aggregate analysis:</strong> Single outputs reveal little. Patterns emerge only when many cases are viewed together—which is why the COMPAS analysis reviewed thousands of records.</li>
+                </ul>
+
+                <h3>Why This Lesson Matters</h3>
+                <p>Students encounter high-stakes algorithmic decisions in admissions, hiring, and content moderation. Criminal justice provides a concrete case study where the stakes are clear and the data is public. Understanding how pattern-learning systems behave in this context prepares students to think critically about AI decision-making in domains that affect their own lives.</p>
+            </section>
+
+            <!-- OBJECTIVES SECTION -->
+            <section id="objectives" class="section">
+                <h2>Learning Objectives</h2>
+                <p>By the end of this lesson, students will be able to:</p>
+                <ol>
+                    <li>Explain how pretrial risk assessments learn from historical data (connecting to Chapter 4's "defaults" concept)</li>
+                    <li>Distinguish between different measures of fairness (overall accuracy vs. error distribution) and articulate why they can conflict</li>
+                    <li>Analyze how different stakeholders experience the same algorithmic tool differently</li>
+                    <li>Apply Chapter 4's framework about training data to a high-stakes domain</li>
+                </ol>
+            </section>
+
+            <!-- MATERIALS SECTION -->
+            <section id="materials" class="section">
+                <h2>Materials Needed</h2>
+                <ul>
+                    <li>Student lesson handout (Lesson 6.3)</li>
+                    <li>Field journals</li>
+                    <li>Perspective cards (4 versions—can be printed or displayed)</li>
+                    <li>Timer for discussion activities</li>
+                    <li>Whiteboard or display for whole-class synthesis</li>
+                </ul>
+
+                <h3>Perspective Cards</h3>
+                <p>Prepare four cards (one per group) with the following roles:</p>
+                <div class="perspective-card">
+                    <strong>Judge:</strong> You handle dozens of cases daily under time pressure. The risk score is one piece of information among many.
+                </div>
+                <div class="perspective-card">
+                    <strong>Defendant:</strong> You're standing in court. You don't know how the score was calculated or how much weight it carries.
+                </div>
+                <div class="perspective-card">
+                    <strong>Court Administrator:</strong> You adopted this system to improve consistency across judges. You're responsible for how it's implemented.
+                </div>
+                <div class="perspective-card">
+                    <strong>Tool Designer:</strong> You built this system to summarize information, not to make decisions. Judges choose how to use it.
+                </div>
+            </section>
+
+            <!-- PREPARATION SECTION -->
+            <section id="preparation" class="section">
+                <h2>Preparation</h2>
+                <h3>Before Class</h3>
+                <ul>
+                    <li>Review the COMPAS case background (Part D of student materials) so you can answer questions</li>
+                    <li>Prepare perspective cards—one set per group of 3-4 students</li>
+                    <li>Consider which students might have personal connections to the criminal justice system and plan accordingly</li>
+                    <li>Review Chapter 4 concepts (defaults, training data, aggregate analysis) for easy reference</li>
+                </ul>
+
+                <div class="warning-box">
+                    <h4>Sensitive Topic Preparation</h4>
+                    <p>Some students may have family members who've experienced the criminal justice system. This doesn't require special intervention, but be prepared to:</p>
+                    <ul>
+                        <li>Acknowledge at the start that this topic may connect to personal experience</li>
+                        <li>Make clear that personal disclosure is never required</li>
+                        <li>Redirect discussion if it becomes too personal or heated</li>
+                        <li>Anchor back to the mechanics (how the tool learns) when discussion becomes abstract</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- LESSON FLOW SECTION -->
+            <section id="lesson-flow" class="section">
+                <h2>Lesson Flow and Timeline</h2>
+                <div class="timeline">
+                    <h3>Suggested 50-Minute Structure</h3>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:00-0:05<br>(5 min)</div>
+                        <div class="timeline-content">
+                            <strong>Opening and Question Inventory</strong>
+                            <ul>
+                                <li>Frame the lesson's connection to Chapter 4</li>
+                                <li>Students write 2-3 initial questions in field journals</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:05-0:12<br>(7 min)</div>
+                        <div class="timeline-content">
+                            <strong>Silent Reading: Key Concepts</strong>
+                            <ul>
+                                <li>Students read Part D independently</li>
+                                <li>No discussion yet—just absorption</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:12-0:22<br>(10 min)</div>
+                        <div class="timeline-content">
+                            <strong>Think-Pair-Share: Accuracy vs. Error Distribution</strong>
+                            <ul>
+                                <li>Think (2 min): Individual written response</li>
+                                <li>Pair (4 min): Partners argue different positions</li>
+                                <li>Share (4 min): 2-3 pairs report key insights</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:22-0:37<br>(15 min)</div>
+                        <div class="timeline-content">
+                            <strong>Small Group Discussion: Perspectives</strong>
+                            <ul>
+                                <li>Groups of 3-4 receive perspective cards</li>
+                                <li>Discuss from assigned viewpoint</li>
+                                <li>Prepare to share with class</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:37-0:44<br>(7 min)</div>
+                        <div class="timeline-content">
+                            <strong>Whole Class Synthesis</strong>
+                            <ul>
+                                <li>Each group shares briefly (1 min each)</li>
+                                <li>Identify where perspectives align and conflict</li>
+                                <li>Connect back to Chapter 4</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:44-0:50<br>(6 min)</div>
+                        <div class="timeline-content">
+                            <strong>Field Journal Reflection</strong>
+                            <ul>
+                                <li>Students respond to three prompts individually</li>
+                                <li>Quiet writing time—no discussion</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FACILITATION SECTION -->
+            <section id="facilitation" class="section">
+                <h2>Detailed Facilitation Guide</h2>
+                
+                <h3>Opening (5 minutes)</h3>
+                <div class="script-box">
+                    <div class="script-label">Suggested Opening Script</div>
+                    <p>"In Chapter 4, we learned that AI systems create 'defaults' from their training data—frequent patterns become what the system expects. We saw this with relatively low-stakes examples. Today we look at what happens when that same learning process operates in criminal courts, where judges make decisions about people's freedom.</p>
+                    <p>Before we read, I want you to write 2-3 questions you have about AI in criminal justice. These go in your field journals. We'll come back to them at the end to see which were answered and which remain open."</p>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Acknowledging Sensitivity</h4>
+                    <p>Add briefly: "This topic may connect to personal experience for some of you. You're welcome to share as much or as little as feels right. We're focusing on how these tools work—the mechanics—not making judgments about the justice system as a whole."</p>
+                </div>
+
+                <h3>Silent Reading (7 minutes)</h3>
+                <p>Students read Part D (Key Concepts) independently. Resist the urge to summarize or preview—let students encounter the material themselves. Circulate quietly to ensure everyone is reading.</p>
+            </section>
+
+            <!-- DISCUSSION 1 SECTION -->
+            <section id="discussion1" class="section">
+                <h2>Activity 1: Think-Pair-Share</h2>
+                
+                <div class="highlight-box">
+                    <h4>Focus Question</h4>
+                    <p><em>The COMPAS case showed that two measures—overall accuracy and error distribution—can point to different conclusions about fairness. Why might people place more weight on one measure than the other?</em></p>
+                </div>
+
+                <h3>Think Phase (2 minutes)</h3>
+                <p>Students write their initial response individually. Encourage them to take a position rather than hedging.</p>
+
+                <h3>Pair Phase (4 minutes)</h3>
+                <div class="script-box">
+                    <div class="script-label">Instructions to Students</div>
+                    <p>"Turn to your partner. Each of you will argue for a different measure. If you both wrote about the same one, one of you needs to switch. Spend 2 minutes with one person arguing for overall accuracy and the other for error distribution. Then switch positions and argue the opposite side."</p>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Why the Switch Matters</h4>
+                    <p>Requiring students to argue both sides pushes against binary thinking. Many students want to declare one measure "right"—the switch reveals that both have legitimate logic.</p>
+                </div>
+
+                <h3>Share Phase (4 minutes)</h3>
+                <p>Call on 2-3 pairs to share their key insight. Listen for:</p>
+                <ul>
+                    <li>Recognition that "fairness" means different things depending on what you prioritize</li>
+                    <li>Connection to who is affected by different types of errors</li>
+                    <li>Understanding that this is a genuine tradeoff, not a problem with a clear solution</li>
+                </ul>
+            </section>
+
+            <!-- DISCUSSION 2 SECTION -->
+            <section id="discussion2" class="section">
+                <h2>Activity 2: Small Group Discussion</h2>
+
+                <h3>Setup (1 minute)</h3>
+                <p>Divide class into groups of 3-4. Distribute perspective cards—one role per group. If you have more than four groups, some roles will repeat.</p>
+
+                <div class="script-box">
+                    <div class="script-label">Instructions to Students</div>
+                    <p>"Your group has been assigned a perspective—someone who encounters this tool in a specific way. For the next 12 minutes, discuss the questions on your handout FROM THAT VIEWPOINT. You're not debating whether the tool is good or bad. You're trying to understand how this person experiences it.</p>
+                    <p>At the end, you'll share your perspective's key insights with the class. Designate someone to report out."</p>
+                </div>
+
+                <h3>Discussion Questions (on student handout)</h3>
+                <ul>
+                    <li>What value does this tool provide from your perspective? What concerns would you have?</li>
+                    <li>What information would you want that you might not have?</li>
+                    <li>How does understanding that this tool learns from historical patterns (Chapter 4) change your view?</li>
+                    <li>What would make this system more fair or more useful from your perspective?</li>
+                </ul>
+
+                <h3>During Group Work (12 minutes)</h3>
+                <p>Circulate and listen. You're monitoring for:</p>
+                <ul>
+                    <li><strong>Staying in role:</strong> Gently redirect groups that slip into general debate</li>
+                    <li><strong>Chapter 4 connections:</strong> Prompt groups that aren't making the link: "How does the concept of defaults apply here?"</li>
+                    <li><strong>Depth:</strong> Push groups that settle on easy answers: "What would the other perspectives say about that?"</li>
+                </ul>
+
+                <div class="warning-box">
+                    <h4>If Discussion Gets Heated</h4>
+                    <p>Return to mechanics: "Let's step back to how the tool learns. What patterns is it picking up from the data? That's the Chapter 4 question." This redirects from political positions to analytical thinking.</p>
+                </div>
+
+                <h3>Whole Class Synthesis (7 minutes)</h3>
+                <p>Each group reports briefly (1 minute max). Then facilitate synthesis:</p>
+                <ul>
+                    <li>"Where did perspectives align? Where did they conflict?"</li>
+                    <li>"What does this tell us about why the same tool can be viewed differently depending on where you sit?"</li>
+                    <li>"How does this connect to what we learned in Chapter 4 about AI reflecting its training data?"</li>
+                </ul>
+
+                <div class="tip-box">
+                    <h4>The Key Insight</h4>
+                    <p>The goal isn't to resolve the tension but to help students see that the tension is real. Reasonable people can disagree about fairness measures, and the same tool genuinely serves and concerns different stakeholders in different ways.</p>
+                </div>
+            </section>
+
+            <!-- ASSESSMENT SECTION -->
+            <section id="assessment" class="section">
+                <h2>Assessment and Mastery Points</h2>
+
+                <h3>Field Journal Prompts</h3>
+                <p>Students respond to these three prompts in the final 6 minutes:</p>
+                <ol>
+                    <li><strong>Chapter 4 Connection:</strong> How does the concept of "defaults" help explain why risk assessments might produce different scores for people with similar outcomes?</li>
+                    <li><strong>Personal Application:</strong> If a score built from patterns in past data were being used in a decision about you, what would you want people to keep in mind about how those patterns might (or might not) fit your situation?</li>
+                    <li><strong>Fairness Tradeoffs:</strong> Which fairness measure makes the most intuitive sense to you, and why? How might someone else reasonably choose a different one?</li>
+                </ol>
+
+                <h3>Mastery Point Rubric (1-2-3-4)</h3>
+                <table class="rubric-table">
+                    <tr>
+                        <th>Points</th>
+                        <th>Criteria</th>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><strong>Exemplary:</strong> Actively contributes to both pair and group discussions. Makes explicit connections to Chapter 4 concepts. Field journal shows nuanced reasoning about fairness tradeoffs with specific examples. Raises productive questions that advance group thinking.</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><strong>Proficient:</strong> Participates meaningfully in discussions. Demonstrates understanding of key concepts. Field journal addresses all prompts with clear reasoning. Shows engagement with multiple perspectives.</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><strong>Developing:</strong> Limited participation in discussions. Demonstrates partial understanding. Field journal responses are brief or general. May focus on one perspective without considering others.</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td><strong>Beginning:</strong> Minimal participation. Limited evidence of understanding key concepts. Field journal incomplete or off-topic.</td>
+                    </tr>
+                </table>
+
+                <div class="highlight-box">
+                    <h4>Assessment Note</h4>
+                    <p>A score of 3 is full credit. Discussion Days assess engagement with ideas and reasoning quality, not "right answers." Students who thoughtfully defend a position you disagree with can still earn full marks.</p>
+                </div>
+            </section>
+
+            <!-- CHALLENGES SECTION -->
+            <section id="challenges" class="section">
+                <h2>Potential Challenges</h2>
+
+                <h3>Challenge: Students declare the tool "bad" and stop thinking</h3>
+                <p><strong>Response:</strong> "That's a position you can hold, but our job today is to understand HOW it works, not just whether we like it. From the Judge's perspective, what value might it provide? What would happen if we removed it entirely?"</p>
+
+                <h3>Challenge: Discussion becomes political debate</h3>
+                <p><strong>Response:</strong> "That's a valid policy question. For today, let's stay focused on the mechanics—how these tools learn and what that means for how they behave. The policy questions build on that understanding."</p>
+
+                <h3>Challenge: Students struggle to see multiple perspectives</h3>
+                <p><strong>Response:</strong> Use the perspective cards more actively. "You're the Defendant right now. You don't get to say what the Judge should think. What do YOU experience?"</p>
+
+                <h3>Challenge: A student shares personal experience with the justice system</h3>
+                <p><strong>Response:</strong> Thank them for sharing. Don't probe further. Connect back to the lesson: "That experience is exactly why understanding how these tools work matters. Thank you for bringing that perspective."</p>
+
+                <h3>Challenge: Students want a clear answer about which fairness measure is "right"</h3>
+                <p><strong>Response:</strong> "The research shows these measures can't all be satisfied at once. That's not a failure of the tool—it's a genuine tradeoff. The question becomes: who decides which tradeoff to make, and how?"</p>
+            </section>
+
+            <!-- LOOKING AHEAD SECTION -->
+            <section id="looking-ahead" class="section">
+                <h2>Looking Ahead</h2>
+
+                <h3>Tomorrow: Lesson 6.4</h3>
+                <p>Students will test different fairness definitions using structured scenarios, discovering firsthand why these definitions conflict. Today's discussion prepares them to engage with that hands-on exploration.</p>
+
+                <h3>Creative Project Connection</h3>
+                <p>Encourage students to consider: How might a character in your story face a decision made by an algorithmic system? What would that experience feel like from different perspectives?</p>
+
+                <h3>Chapter 4 Reinforcement</h3>
+                <p>Today's lesson reinforces that the concepts from Chapter 4 aren't just abstract—they have real consequences when AI operates in high-stakes domains. Students should leave understanding that the same pattern-learning behavior that produces amusing errors in low-stakes contexts produces serious questions in contexts like criminal justice.</p>
+            </section>
+
+        </div>
+    </div>
+</body>
+</html>
